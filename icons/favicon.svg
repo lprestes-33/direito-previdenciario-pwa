@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#1f4e5f"/>
+  <rect x="44" y="44" width="424" height="424" rx="64" fill="none" stroke="#f2b705" stroke-width="12" opacity="0.9"/>
+  <rect x="112" y="108" width="288" height="28" rx="6" fill="#f2b705"/>
+  <text x="256" y="316" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="188" font-weight="700" fill="#faf9f5" letter-spacing="-6">DP</text>
+  <rect x="144" y="366" width="224" height="14" rx="4" fill="#faf9f5" opacity="0.85"/>
+  <rect x="184" y="394" width="144" height="10" rx="4" fill="#f2b705" opacity="0.9"/>
+</svg>

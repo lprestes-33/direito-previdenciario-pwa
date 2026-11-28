@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Sistema interativo de neuroaprendizagem em Direito Previdenciário (RGPS, EC 103/2019, BPC/LOAS, Repetição Espaçada e 50 questões OAB comentadas). Funciona 100% offline como PWA para Android.">
+  <meta name="theme-color" content="#1f4e5f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Previdenciário">
+
+  <title>Direito Previdenciário — Matriz de Neuroaprendizagem</title>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- Local vendor libraries for 100% offline Android PWA support -->
+  <script src="./vendor/chart.umd.min.js" defer></script>
+  <script src="./vendor/lucide.min.js" defer></script>
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Ir para o conteúdo principal</a>
+
+  <main id="main-content" class="page-grid">
+
+    <!-- PWA Update Banner -->
+    <div id="pwa-update-banner" class="pwa-banner" role="alert">
+      <p><strong>Nova versão disponível!</strong> Atualize para carregar as melhorias mais recentes do caderno.</p>
+      <button type="button" class="btn btn-gold" onclick="applySwUpdate()">Atualizar Agora</button>
+    </div>
+
+    <!-- MASTHEAD / HEADER -->
+    <header class="section-block" style="padding-top: 0;">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">DOSSIÊ PREVIDENCIÁRIO</span>
+          <span class="dossier-meta">MATRIZ DE NEUROAPRENDIZAGEM · RGPS · EC 103/2019 · LOAS · OAB</span>
+        </div>
+        <div class="dossier-left">
+          <span id="net-status-pill" class="net-pill" aria-live="polite">Offline Pronto</span>
+          <span class="dossier-meta">REFERÊNCIA VIGENTE: NOV/2026</span>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="title">Direito Previdenciário em Matriz Progressiva</h1>
+        <p class="standfirst">
+          Sistema estruturado por fragmentação cognitiva, matrizes comparativas, simuladores normativos, repetição espaçada e recuperação ativa sobre casos práticos e provas da OAB (38º ao 47º Exames).
+        </p>
+      </div>
+
+      <!-- Painel de Métricas de Estudo -->
+      <div class="kpi-grid" aria-label="Indicadores de progresso no estudo">
+        <div class="figure-card">
+          <div class="figure-label">Blocos Dominados</div>
+          <div class="value" id="kpi-modules">0 / 6</div>
+          <div class="dossier-meta" style="margin-top: var(--space-xs);">Progresso na trilha</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Recuperação Ativa (OAB &amp; Revisão)</div>
+          <div class="value" id="kpi-quiz">0 / 50</div>
+          <div class="dossier-meta" id="kpi-accuracy" style="margin-top: var(--space-xs);">Precisão: —</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Cartões de Repetição Espaçada</div>
+          <div class="value" id="kpi-srs">18 em revisão</div>
+          <div class="dossier-meta" id="kpi-srs-mastered" style="margin-top: var(--space-xs);">0 consolidados</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Parâmetros de Referência (2026)</div>
+          <div class="value">R$ 1.621</div>
+          <div class="dossier-meta" style="margin-top: var(--space-xs);">SM · ¼ BPC: R$ 405,25 · SF: R$ 1.980,38</div>
+        </div>
+      </div>
+
+      <!-- Mapa de Trilha (Ancoragem no Scroll) -->
+      <nav aria-label="Mapa de módulos da trilha" class="roadmap-nav">
+        <a href="#mod-1" class="roadmap-link" id="nav-mod-1">
+          <span class="index-num">01</span>
+          <span class="roadmap-link-title">Regimes, Segurados &amp; Qualidade</span>
+        </a>
+        <a href="#mod-2" class="roadmap-link" id="nav-mod-2">
+          <span class="index-num">02</span>
+          <span class="roadmap-link-title">EC nº 103/2019: Transição &amp; Rural</span>
+        </a>
+        <a href="#mod-3" class="roadmap-link" id="nav-mod-3">
+          <span class="index-num">03</span>
+          <span class="roadmap-link-title">Matriz de Benefícios do RGPS</span>
+        </a>
+        <a href="#mod-4" class="roadmap-link" id="nav-mod-4">
+          <span class="index-num">04</span>
+          <span class="roadmap-link-title">BPC / LOAS &amp; Miserabilidade</span>
+        </a>
+        <a href="#mod-5" class="roadmap-link" id="nav-mod-5">
+          <span class="index-num">05</span>
+          <span class="roadmap-link-title">Deck de Repetição Espaçada</span>
+        </a>
+        <a href="#mod-6" class="roadmap-link" id="nav-mod-6">
+          <span class="index-num">06</span>
+          <span class="roadmap-link-title">Simulador OAB &amp; Revisão</span>
+        </a>
+      </nav>
+
+      <div class="form-row" style="justify-content: space-between; align-items: center;">
+        <span class="inline-status" id="global-status" role="status" aria-live="polite">Progresso salvo automaticamente neste dispositivo.</span>
+        <div class="seg-group">
+          <button type="button" class="btn btn-gold hidden" id="btn-install-pwa" onclick="triggerPwaInstall()">
+            <i data-lucide="smartphone" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span>Instalar App (Android)</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="exportStudyNotes()">
+            <i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span>Exportar Caderno (.txt)</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="btn-reset-all" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span>Reiniciar Progresso</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 01: REGIMES, SEGURADOS & PERÍODO DE GRAÇA -->
+    <!-- =================================================================== -->
+    <section id="mod-1" class="section-block module-wrapper reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">FUNDAÇÕES DO CUSTEIO E FILIAÇÃO</span>
+        </div>
+        <span class="tag tag-slate">Art. 11 e 15 da Lei nº 8.213/1991</span>
+      </div>
+
+      <div>
+        <h2 class="section-title">A filiação ao RGPS decorre do exercício de atividade remunerada, e a proteção sobrevive ao desemprego pelo período de graça</h2>
+        <p class="standfirst">
+          Antes de calcular qualquer benefício, o intérprete precisa identificar o vínculo jurídico (obrigatório, facultativo ou RPPS) e confirmar se a qualidade de segurado permanecia ativa na data do fato gerador.
+        </p>
+      </div>
+
+      <!-- Explorador Interativo de Categorias de Segurados -->
+      <div class="figure-card">
+        <div class="figure-label">Explorador de Enquadramento · Selecione uma categoria para inspecionar regras e pegadinhas</div>
+        <div class="segurado-grid" style="margin-top: var(--space-md);">
+          <div class="segurado-list" id="segurado-buttons" role="tablist" aria-label="Categorias de segurados"></div>
+          <div class="aside-box" id="segurado-detail" role="tabpanel" style="border-radius: var(--rounded-lg);"></div>
+        </div>
+      </div>
+
+      <!-- Caso Prático 2 (Ana) - Laboratório Interativo de Período de Graça -->
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-left">
+            <span class="dossier-pill">CASO PRÁTICO 2</span>
+            <span class="dossier-meta">ANA · SALÁRIO-MATERNIDADE APÓS RESCISÃO CLT</span>
+          </div>
+          <span class="tag tag-pine">Período de Graça Ativo</span>
+        </div>
+
+        <p>
+          <strong>Cenário:</strong> Ana trabalhou com carteira assinada durante <strong>4 anos</strong> na mesma empresa. O contrato encerrou em <strong>31 de março de 2026</strong> e ela não voltou a exercer atividade remunerada. Em <strong>agosto de 2026</strong>, deu à luz seu primeiro filho. Uma amiga afirmou que ela teria perdido o direito por estar desempregada e sem contribuir na data do parto.
+        </p>
+
+        <div class="form-row" style="margin-top: var(--space-md); margin-bottom: var(--space-md);">
+          <div class="field">
+            <label for="grace-base">Regra-base após cessar contribuições (CLT)</label>
+            <select id="grace-base" onchange="updateGraceSimulator()">
+              <option value="12">Regra geral: 12 meses (Art. 15, II)</option>
+              <option value="6">Facultativo (apenas comparativo): 6 meses (Art. 15, VI)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="grace-120">Mais de 120 contribuições sem perda da qualidade?</label>
+            <select id="grace-120" onchange="updateGraceSimulator()">
+              <option value="0">Não — Ana tem 4 anos (~48 contribuições)</option>
+              <option value="12">Sim — Acréscimo de +12 meses (Art. 15, § 1º)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="grace-unemp">Comprovação de desemprego involuntário?</label>
+            <select id="grace-unemp" onchange="updateGraceSimulator()">
+              <option value="0">Não comprovado / não informado</option>
+              <option value="12">Sim (seguro-desemprego / SINE) — +12 meses (Art. 15, § 2º)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="timeline-strip" id="grace-timeline"></div>
+
+        <div style="margin-top: var(--space-lg);">
+          <div class="figure-label">Recuperação Ativa · Tente responder mentalmente antes de abrir os 6 quesitos do Caso 2</div>
+          <div id="case-2-questions"></div>
+        </div>
+      </div>
+
+      <div class="section-check-row">
+        <span class="dossier-meta">Conexão OAB: 38º Q70 (empresário pró-labore), 41º Q69 (RPPS federal), 44º Q70 (autônomo), 45º Q69 (justa causa mantém graça), 47º Q70 (RPPS + atividade concomitante).</span>
+        <button type="button" class="btn btn-secondary" id="btn-done-mod-1" onclick="toggleModuleDone('mod-1')">
+          Marcar Bloco 01 como Dominado
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 02: REFORMA DA PREVIDÊNCIA (EC Nº 103/2019) -->
+    <!-- =================================================================== -->
+    <section id="mod-2" class="section-block module-wrapper reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">EC Nº 103/2019 · TRANSIÇÃO E REGRA PERMANENTE</span>
+        </div>
+        <span class="tag">Marco Temporal: 13/11/2019</span>
+      </div>
+
+      <div>
+        <h2 class="section-title">Na transição da EC nº 103/2019, a regra de idade progressiva pode superar a dos pontos — por isso se calculam todas</h2>
+        <p class="standfirst">
+          A Reforma estabeleceu três margens jurídicas rígidas a partir de 13/11/2019 e quatro trilhas de transição para quem já era filiado ao RGPS, além de preservar parâmetros específicos para o segurado especial rural.
+        </p>
+      </div>
+
+      <!-- As 3 Margens Temporais -->
+      <div class="card-grid">
+        <div class="figure-card">
+          <div class="figure-label">Margem 01 · Até 13/11/2019</div>
+          <h3 class="subhead">Direito Adquirido</h3>
+          <p style="margin-top: var(--space-sm);">
+            Quem preencheu todos os requisitos antes da entrada em vigor da EC 103/2019 aposenta-se pelas regras anteriores (inclusive aposentadoria por tempo de contribuição pura 35H/30M sem idade mínima), ainda que requeira anos depois.
+          </p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Margem 02 · Filiado até 13/11/2019</div>
+          <h3 class="subhead">Regras de Transição</h3>
+          <p style="margin-top: var(--space-sm);">
+            Quem já contribuía antes da Reforma, mas não havia completado os requisitos, escolhe a mais vantajosa entre quatro regras: <strong>Pontos</strong>, <strong>Idade Progressiva</strong>, <strong>Pedágio 50%</strong> (fotografia imutável) ou <strong>Pedágio 100%</strong>.
+          </p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Margem 03 · Filiado após 13/11/2019</div>
+          <h3 class="subhead">Regra Permanente (Art. 19)</h3>
+          <p style="margin-top: var(--space-sm);">
+            Não há direito a transição nem tempo fictício. <strong>Homem:</strong> 65 anos de idade + 20 anos de contribuição. <strong>Mulher:</strong> 62 anos de idade + 15 anos de contribuição. Carência de <strong>180 contribuições mensais</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Simulador Comparativo das 4 Regras de Transição -->
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-left">
+            <span class="dossier-pill">LABORATÓRIO DE CÁLCULO</span>
+            <span class="dossier-meta">COMPARADOR DAS 4 REGRAS DE TRANSIÇÃO A PARTIR DE 2026</span>
+          </div>
+          <div class="seg-group">
+            <button type="button" class="btn btn-secondary" onclick="loadTransitionPreset('jurema')">Preset: Jurema (Q10)</button>
+            <button type="button" class="btn btn-secondary" onclick="loadTransitionPreset('homem2026')">Preset: Homem 35a (Q9)</button>
+            <button type="button" class="btn btn-secondary" onclick="loadTransitionPreset('pedagio50')">Preset: Perto em 2019</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="tr-sex">Sexo do Segurado</label>
+            <select id="tr-sex" onchange="updateTransitionCalculator()">
+              <option value="F">Mulher</option>
+              <option value="M">Homem</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tr-age">Idade atual em 2026 (anos)</label>
+            <input type="number" id="tr-age" min="40" max="80" step="0.5" value="58" inputmode="decimal" oninput="updateTransitionCalculator()">
+          </div>
+          <div class="field">
+            <label for="tr-contrib">Tempo de contribuição em 2026 (anos)</label>
+            <input type="number" id="tr-contrib" min="15" max="45" step="0.5" value="30" inputmode="decimal" oninput="updateTransitionCalculator()">
+          </div>
+          <div class="field">
+            <label for="tr-contrib2019">Tempo já completo em 13/11/2019 (anos)</label>
+            <input type="number" id="tr-contrib2019" min="5" max="40" step="0.5" value="23" inputmode="decimal" oninput="updateTransitionCalculator()">
+          </div>
+        </div>
+
+        <div class="split-asymmetric" style="margin-top: var(--space-lg);">
+          <div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Regra de Transição</th>
+                    <th>Exigência em 2026</th>
+                    <th class="num">Ano Previsto</th>
+                    <th>RMI / Observação</th>
+                  </tr>
+                </thead>
+                <tbody id="transition-tbody"></tbody>
+              </table>
+            </div>
+            <div class="aside-box" id="transition-insight" style="margin-top: var(--space-md);"></div>
+          </div>
+          <div class="figure-card" style="padding: var(--space-md);">
+            <div class="figure-label">Comparação Temporal · Ano de Elegibilidade por Regra</div>
+            <div class="chart-box" style="min-height: 290px;">
+              <canvas id="transition-chart" aria-label="Gráfico comparando o ano de elegibilidade em cada regra de transição"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aposentadoria Rural & Híbrida -->
+      <div class="split-balanced">
+        <div class="figure-card">
+          <div class="figure-label">Regime Rural · Segurado Especial</div>
+          <h3 class="subhead">Redução de 5 anos e Início de Prova Material</h3>
+          <p style="margin-top: var(--space-sm);">
+            <strong>Requisitos:</strong> 60 anos (homem) e 55 anos (mulher), além de <strong>180 meses</strong> de efetivo exercício de atividade rural (ainda que descontínuo) em regime de economia familiar.
+          </p>
+          <p>
+            <strong>Súmula 149 do STJ:</strong> A prova exclusivamente testemunhal <em>não basta</em> para comprovar a atividade rurícola — é indispensável início de prova material contemporânea aos fatos.
+          </p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Aposentadoria Híbrida (Urbana + Rural)</div>
+          <h3 class="subhead">Idade Urbana Cheia e Indiferença da Ordem</h3>
+          <p style="margin-top: var(--space-sm);">
+            Permite somar tempo rural (mesmo remoto ou sem contribuição direta como segurado especial) ao tempo urbano para alcançar a carência de 180 meses.
+          </p>
+          <p>
+            <strong>Pegadinha de prova:</strong> A aposentadoria híbrida <em>não reduz</em> a idade em 5 anos — exige a idade urbana cheia (<strong>65 anos H / 62 anos M</strong>), pouco importando se o labor rural veio antes ou depois do urbano.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-check-row">
+        <span class="dossier-meta">Regra de ouro da EC 103/2019: Pedágio 50% é a única transição que aplica fator previdenciário; Pedágio 100% paga 100% da média integral.</span>
+        <button type="button" class="btn btn-secondary" id="btn-done-mod-2" onclick="toggleModuleDone('mod-2')">
+          Marcar Bloco 02 como Dominado
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 03: MATRIZ COMPARATIVA DOS BENEFÍCIOS DO RGPS -->
+    <!-- =================================================================== -->
+    <section id="mod-3" class="section-block module-wrapper reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">BENEFÍCIOS DO RGPS EM MATRIZ COMPARATIVA</span>
+        </div>
+        <span class="tag tag-slate">Lei nº 8.213/1991 · ADI 2.110 · EC 103</span>
+      </div>
+
+      <div>
+        <h2 class="section-title">Carência, renda mensal e regras de acumulação formam o eixo central de comparação entre os benefícios previdenciários</h2>
+        <p class="standfirst">
+          Use os filtros por critério jurídico ou ative o <strong>Modo Recuperação Ativa</strong> para testar sua memória antes de revelar as células da tabela. Em seguida, simule as cotas da Pensão por Morte e examine o Caso 1.
+        </p>
+      </div>
+
+      <!-- Matriz Comparativa com Modo Recuperação Ativa -->
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="seg-group" role="group" aria-label="Filtros da matriz de benefícios">
+            <button type="button" class="btn btn-active" id="flt-all" onclick="filterBenefitsMatrix('all', this)">Todos (7)</button>
+            <button type="button" class="btn btn-secondary" id="flt-nocarencia" onclick="filterBenefitsMatrix('nocarencia', this)">Sem Carência</button>
+            <button type="button" class="btn btn-secondary" id="flt-carencia" onclick="filterBenefitsMatrix('carencia', this)">Exige Carência (1–24m)</button>
+            <button type="button" class="btn btn-secondary" id="flt-baixarenda" onclick="filterBenefitsMatrix('baixarenda', this)">Exige Baixa Renda</button>
+            <button type="button" class="btn btn-secondary" id="flt-ec103" onclick="filterBenefitsMatrix('ec103', this)">Alterados EC 103</button>
+          </div>
+          <button type="button" class="btn btn-gold" id="btn-recall-matrix" onclick="toggleMatrixRecall()">
+            <i data-lucide="eye-off" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span>Modo Recuperação Ativa</span>
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Benefício</th>
+                <th>Beneficiários / Requisitos</th>
+                <th>Carência</th>
+                <th>Renda Mensal (RMI)</th>
+                <th>Ponto Crítico / Jurisprudência</th>
+              </tr>
+            </thead>
+            <tbody id="benefits-matrix-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Simulador de Pensão por Morte + Caso 1 (Mariana e Pedro) -->
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-left">
+            <span class="dossier-pill">CASO PRÁTICO 1 &amp; CALCULADORA</span>
+            <span class="dossier-meta">PENSÃO POR MORTE · COTAS EC 103 E DURAÇÃO POR IDADE</span>
+          </div>
+          <div class="seg-group">
+            <button type="button" class="btn btn-secondary" onclick="loadPensionPreset('caso1')">Preset: Caso 1 (Mariana &amp; Pedro)</button>
+            <button type="button" class="btn btn-secondary" onclick="loadPensionPreset('gordura')">Preset: Cônjuge + 5 Filhos (Q15)</button>
+            <button type="button" class="btn btn-secondary" onclick="loadPensionPreset('acidente')">Preset: Acidente &lt;18m (Q16)</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="pen-base">Aposentadoria / Base do Segurado (R$)</label>
+            <input type="number" id="pen-base" min="1621" max="15000" step="100" value="3000" inputmode="decimal" oninput="updatePensionSimulator()">
+          </div>
+          <div class="field">
+            <label for="pen-deps">Nº de Dependentes Habilitados</label>
+            <input type="number" id="pen-deps" min="1" max="8" step="1" value="2" inputmode="numeric" oninput="updatePensionSimulator()">
+          </div>
+          <div class="field">
+            <label for="pen-age">Idade do Cônjuge/Companheiro no Óbito</label>
+            <input type="number" id="pen-age" min="18" max="80" step="1" value="34" inputmode="numeric" oninput="updatePensionSimulator()">
+          </div>
+          <div class="field">
+            <label for="pen-union">Tempo de União &amp; Contribuições</label>
+            <select id="pen-union" onchange="updatePensionSimulator()">
+              <option value="ok">≥ 2 anos de união E ≥ 18 contribuições</option>
+              <option value="short">&lt; 2 anos de união OU &lt; 18 contribuições (morte comum)</option>
+              <option value="accident">&lt; 2 anos / &lt; 18 contrib. por ACIDENTE ou doença do trabalho</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-grid" style="margin-top: var(--space-lg);" id="pension-kpis"></div>
+
+        <div class="split-asymmetric" style="margin-top: var(--space-lg);">
+          <div class="figure-card" style="padding: var(--space-md);">
+            <div class="figure-label">Decaimento das Cotas (EC 103/2019 — Sem Redistribuição)</div>
+            <div class="chart-box" style="min-height: 260px;">
+              <canvas id="pension-chart" aria-label="Evolução do percentual da pensão conforme cessação de dependentes"></canvas>
+            </div>
+          </div>
+          <div class="aside-box" id="pension-duration-box"></div>
+        </div>
+
+        <!-- Caso 1: 6 Quesitos Interativos -->
+        <div style="margin-top: var(--space-lg);">
+          <div class="figure-label">Caso 1 (José, Mariana e Pedro — Óbito em Setembro/2026) · Recuperação Ativa nos 6 Quesitos</div>
+          <p style="margin-bottom: var(--space-md);">
+            José (empregado há +10 anos, +18 contribuições) faleceu em set/2026. Convivia em união estável há 8 anos com Mariana (sem casamento civil) e deixou o filho Pedro (12 anos). Mariana teme não comprovar a união estável e acha que a pensão será vitalícia independentemente da idade.
+          </p>
+          <div id="case-1-questions"></div>
+        </div>
+      </div>
+
+      <!-- Micro-simuladores: Salário-Família 2026 & Auxílio-Reclusão -->
+      <div class="split-balanced">
+        <div class="figure-card">
+          <div class="figure-label">Salário-Família · Sistema "Tudo ou Nada" (Portaria MPS/MF 13/2026)</div>
+          <h3 class="subhead">Teto R$ 1.980,38 · Cota R$ 67,54</h3>
+          <div class="form-row" style="margin-top: var(--space-md);">
+            <div class="field">
+              <label for="sf-rem">Remuneração no Mês (R$)</label>
+              <input type="number" id="sf-rem" min="0" max="5000" step="50" value="1950" inputmode="decimal" oninput="updateSalarioFamilia()">
+            </div>
+            <div class="field">
+              <label for="sf-kids">Filhos &le; 14 anos ou inválidos</label>
+              <input type="number" id="sf-kids" min="0" max="10" step="1" value="3" inputmode="numeric" oninput="updateSalarioFamilia()">
+            </div>
+            <div class="field">
+              <label for="sf-cat">Categoria</label>
+              <select id="sf-cat" onchange="updateSalarioFamilia()">
+                <option value="emp">Empregado / Doméstico / Avulso</option>
+                <option value="ci">Contribuinte Individual / Facultativo / Especial</option>
+              </select>
+            </div>
+          </div>
+          <div class="aside-box" id="sf-result" style="margin-top: var(--space-md);"></div>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-label">Auxílio-Reclusão · Critérios Cumulativos (EC 103 &amp; Lei Antifacção 2026)</div>
+          <h3 class="subhead">Regime Fechado, 24 Contribuições e Baixa Renda</h3>
+          <div class="form-row" style="margin-top: var(--space-md);">
+            <div class="field">
+              <label for="ar-regime">Regime Prisional</label>
+              <select id="ar-regime" onchange="updateAuxilioReclusao()">
+                <option value="fechado">Regime Fechado</option>
+                <option value="semiaberto">Semiaberto ou Aberto</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ar-status">Situação Prévia e Delito</label>
+              <select id="ar-status" onchange="updateAuxilioReclusao()">
+                <option value="desempregado">Desempregado nos últimos 12m (Tema 896/STJ)</option>
+                <option value="baixarenda">Média 12m dentro do limite de baixa renda</option>
+                <option value="faccao">Crime de organização ultraviolenta / milícia (Lei 03/2026)</option>
+                <option value="aposentado">Preso recebe aposentadoria ou auxílio ativo</option>
+              </select>
+            </div>
+          </div>
+          <div class="aside-box" id="ar-result" style="margin-top: var(--space-md);"></div>
+        </div>
+      </div>
+
+      <div class="section-check-row">
+        <span class="dossier-meta">Atenção à ADI 6327 (UTI parto &gt; 2 semanas adia contagem dos 120 dias) e RE 576.967 (inconstitucional cota patronal sobre salário-maternidade).</span>
+        <button type="button" class="btn btn-secondary" id="btn-done-mod-3" onclick="toggleModuleDone('mod-3')">
+          Marcar Bloco 03 como Dominado
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 04: BPC/LOAS E FLEXIBILIZAÇÃO DA MISERABILIDADE -->
+    <!-- =================================================================== -->
+    <section id="mod-4" class="section-block module-wrapper reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">ASSISTÊNCIA SOCIAL · BPC/LOAS (LEI Nº 8.742/1993)</span>
+        </div>
+        <span class="tag tag-pine">Sem Contribuição · Justiça Federal</span>
+      </div>
+
+      <div>
+        <h2 class="section-title">No cálculo da renda per capita do BPC, excluir benefícios mínimos de idosos e estágio evita a armadilha clássica</h2>
+        <p class="standfirst">
+          Diferente dos benefícios do RGPS, o Benefício de Prestação Continuada tem natureza assistencial, custeio da União e exige idade igual ou superior a 65 anos ou deficiência avaliada de forma biopsicossocial.
+        </p>
+      </div>
+
+      <!-- Calculadora BPC/LOAS com Preset da Questão 27 -->
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-left">
+            <span class="dossier-pill">CALCULADORA BPC/LOAS 2026</span>
+            <span class="dossier-meta">SM = R$ 1.621,00 · LIMITE 1/4 SM = R$ 405,25 · LIMITE ART. 20-B = R$ 810,50</span>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="loadBpcPreset()">Restaurar Cenário da Questão 27</button>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="bpc-members">Nº de Membros sob o mesmo teto</label>
+            <input type="number" id="bpc-members" min="1" max="12" step="1" value="5" inputmode="numeric" oninput="updateBpcCalculator()">
+          </div>
+          <div class="field">
+            <label for="bpc-work">Renda Formal / Trabalho do Grupo (R$)</label>
+            <input type="number" id="bpc-work" min="0" max="10000" step="50" value="1200" inputmode="decimal" oninput="updateBpcCalculator()">
+          </div>
+          <div class="field">
+            <label for="bpc-elder">Aposentadoria/BPC de 1 SM de Idoso ou PCD (R$)</label>
+            <input type="number" id="bpc-elder" min="0" max="5000" step="100" value="1621" inputmode="decimal" oninput="updateBpcCalculator()">
+          </div>
+          <div class="field">
+            <label for="bpc-intern">Bolsa de Estágio / Aprendizagem (R$)</label>
+            <input type="number" id="bpc-intern" min="0" max="3000" step="50" value="800" inputmode="decimal" oninput="updateBpcCalculator()">
+          </div>
+          <div class="field">
+            <label for="bpc-art20b">Critério Art. 20-B (Gastos Saúde/Fraldas/SUS)?</label>
+            <select id="bpc-art20b" onchange="updateBpcCalculator()">
+              <option value="no">Não (Limite padrão: 1/4 SM = R$ 405,25)</option>
+              <option value="yes">Sim (Expansão até 1/2 SM = R$ 810,50)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-grid" style="margin-top: var(--space-lg);" id="bpc-kpis"></div>
+        <div class="aside-box" id="bpc-analysis" style="margin-top: var(--space-md);"></div>
+      </div>
+
+      <!-- Esquema Visual SVG de Fluxo BPC/LOAS -->
+      <div class="figure-card">
+        <div class="figure-label">Arquitetura Normativa e Jurisprudencial do BPC (STF &amp; STJ)</div>
+        <svg viewBox="0 0 920 230" width="100%" role="img" aria-label="Diagrama esquemático de concessão, revisão e suspensão do BPC" style="display:block; margin-top: var(--space-md);">
+          <line x1="210" y1="65" x2="255" y2="65" stroke="var(--outline)" stroke-width="2" />
+          <line x1="470" y1="65" x2="515" y2="65" stroke="var(--outline)" stroke-width="2" />
+          <line x1="710" y1="65" x2="740" y2="65" stroke="var(--outline)" stroke-width="2" />
+          <line x1="362" y1="115" x2="362" y2="145" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <line x1="612" y1="115" x2="612" y2="145" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 3" />
+
+          <rect x="10" y="20" width="200" height="90" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="24" y="44" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">01 · ELEGIBILIDADE</text>
+          <text x="24" y="66" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Idoso 65+ ou PCD</text>
+          <text x="24" y="86" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Sem grau mínimo (STJ 770)</text>
+
+          <rect x="255" y="20" width="215" height="90" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="269" y="44" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">02 · AVALIAÇÃO</text>
+          <text x="269" y="66" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Biopsicossocial</text>
+          <text x="269" y="86" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Perícia Médica + Social INSS</text>
+
+          <rect x="515" y="20" width="195" height="90" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="529" y="44" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">03 · MANUTENÇÃO</text>
+          <text x="529" y="66" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Revisão Bienal (2 anos)</text>
+          <text x="529" y="86" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Emprego/MEI suspende</text>
+
+          <rect x="740" y="20" width="170" height="90" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="754" y="44" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary-container)">04 · VALOR</text>
+          <text x="754" y="66" font-family="var(--font-headline)" font-size="16" font-weight="700" fill="var(--on-primary-container)">1 Salário Mínimo</text>
+          <text x="754" y="86" font-family="var(--font-body)" font-size="11" fill="var(--on-primary-container)">Inacumulável (regra)</text>
+
+          <rect x="220" y="145" width="285" height="68" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1" />
+          <text x="234" y="168" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--secondary)">STF RE 567.985 / 580.963</text>
+          <text x="234" y="188" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)">Juiz pode flexibilizar o teto de 1/4 SM</text>
+          <text x="234" y="203" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)">com base na miserabilidade concreta.</text>
+
+          <rect x="525" y="145" width="320" height="68" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1" />
+          <text x="539" y="168" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--secondary)">STJ INFO 768 &amp; RETORNO</text>
+          <text x="539" y="188" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)">Fim do trabalho retoma BPC sem nova perícia;</text>
+          <text x="539" y="203" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)">ressarcimento prescreve em 5 anos (até má-fé).</text>
+        </svg>
+      </div>
+
+      <div class="section-check-row">
+        <span class="dossier-meta">Lembrete processual: INSS pode suspender administrativamente BPC concedido na via judicial, desde que observe contraditório e ampla defesa.</span>
+        <button type="button" class="btn btn-secondary" id="btn-done-mod-4" onclick="toggleModuleDone('mod-4')">
+          Marcar Bloco 04 como Dominado
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 05: DECK DE REPETIÇÃO ESPAÇADA (SRS) -->
+    <!-- =================================================================== -->
+    <section id="mod-5" class="section-block module-wrapper reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">CONSOLIDAÇÃO DE MEMÓRIA · REPETIÇÃO ESPAÇADA</span>
+        </div>
+        <span class="tag">18 Conceitos de Alta Incidência</span>
+      </div>
+
+      <div>
+        <h2 class="section-title">A repetição espaçada consolida prazos, percentuais e exceções jurisprudenciais de longo prazo</h2>
+        <p class="standfirst">
+          Leia o estímulo frontal, formule a resposta mentalmente antes de virar o cartão e classifique a facilidade da recordação para calibrar o próximo intervalo de revisão.
+        </p>
+      </div>
+
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="seg-group">
+            <label for="srs-topic" style="align-self:center; font-family:var(--font-label); font-size:var(--label-size); text-transform:uppercase; color:var(--on-surface-variant);">Filtrar Tema:</label>
+            <select id="srs-topic" onchange="changeSrsFilter()" style="min-height:44px; padding:var(--space-xs) var(--space-md); border:1px solid var(--button-border); border-radius:var(--rounded); background:var(--surface-container-low);">
+              <option value="all">Todos os Temas (18)</option>
+              <option value="ec103">EC 103/2019 &amp; Transição</option>
+              <option value="beneficios">Benefícios RGPS &amp; Prazos</option>
+              <option value="juris">STF / STJ &amp; BPC/LOAS</option>
+            </select>
+          </div>
+          <div class="seg-group">
+            <button type="button" class="btn btn-secondary" onclick="prevFlashcard()">Anterior</button>
+            <button type="button" class="btn btn-secondary" onclick="nextFlashcard()">Próximo</button>
+          </div>
+        </div>
+
+        <div class="flashcard-stage" id="flashcard-stage">
+          <div class="dossier-bar" style="margin-bottom:0;">
+            <span class="tag tag-slate" id="srs-topic-tag">EC 103/2019</span>
+            <span class="dossier-meta" id="srs-meta">Cartão 1 de 18</span>
+          </div>
+          <h3 class="subhead" id="srs-front" style="font-size:1.35rem; line-height:1.35;"></h3>
+          <div>
+            <button type="button" class="btn btn-primary" id="btn-flip-srs" onclick="flipFlashcard()">
+              Virar Cartão e Conferir Resposta
+            </button>
+          </div>
+          <div class="flashcard-back" id="srs-back">
+            <p id="srs-back-text" style="margin-bottom: var(--space-md);"></p>
+            <div class="figure-label" style="margin-bottom: var(--space-sm);">Como foi a sua recuperação de memória? (Define o próximo intervalo)</div>
+            <div class="srs-actions" id="srs-actions"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-check-row">
+        <span class="dossier-meta" id="srs-summary-line">Classifique ao menos 6 cartões para consolidar o bloco na memória de trabalho.</span>
+        <button type="button" class="btn btn-secondary" id="btn-done-mod-5" onclick="toggleModuleDone('mod-5')">
+          Marcar Bloco 05 como Dominado
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 06: PRÁTICA PROGRESSIVA OAB & QUESTÕES DE REVISÃO -->
+    <!-- =================================================================== -->
+    <section id="mod-6" class="section-block module-wrapper reveal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">06</span>
+          <span class="dossier-meta">APLICAÇÃO PRÁTICA · 50 QUESTÕES COMENTADAS</span>
+        </div>
+        <span class="tag tag-slate">OAB 38º ao 47º Exames + 30 Exercícios</span>
+      </div>
+
+      <div>
+        <h2 class="section-title">Teste seu raciocínio progressivamente: fundamentos, exames da OAB e casos complexos comentados</h2>
+        <p class="standfirst">
+          Escolha a trilha por nível progressivo ou filtre diretamente por Exame da OAB (38º ao 47º) ou pelos 30 exercícios de revisão. Cada resposta exibe a fundamentação normativa e jurisprudencial completa.
+        </p>
+      </div>
+
+      <div class="figure-card">
+        <div class="form-row" style="margin-bottom: var(--space-md);">
+          <div class="field">
+            <label for="quiz-source">Origem / Nível Progressivo</label>
+            <select id="quiz-source" onchange="filterQuizBank()">
+              <option value="all">Banco Completo (50 questões)</option>
+              <option value="level1">Nível 1 · Fundamentos, Segurados &amp; Carência</option>
+              <option value="level2">Nível 2 · EC 103/2019, Cálculos &amp; BPC/LOAS</option>
+              <option value="level3">Nível 3 · Provas Oficiais da OAB (38º ao 47º Exame)</option>
+              <option value="oab">Somente OAB (20 questões: 38º–47º)</option>
+              <option value="revisao">Somente Exercícios de Revisão (30 questões)</option>
+              <option value="unanswered">Apenas Não Respondidas / Erradas</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quiz-topic">Tema Específico</label>
+            <select id="quiz-topic" onchange="filterQuizBank()">
+              <option value="all">Todos os Temas</option>
+              <option value="segurados">Regimes, Segurados &amp; RPPS</option>
+              <option value="ec103">EC 103/2019, Rural &amp; Híbrida</option>
+              <option value="pensao">Pensão por Morte &amp; Auxílio-Reclusão</option>
+              <option value="maternidade">Salário-Maternidade &amp; Salário-Família</option>
+              <option value="incapacidade">Incapacidade, Acidente &amp; Reabilitação</option>
+              <option value="bpc">BPC / LOAS</option>
+            </select>
+          </div>
+          <div class="seg-group">
+            <button type="button" class="btn btn-secondary" onclick="prevQuestion()">Anterior</button>
+            <button type="button" class="btn btn-primary" onclick="nextQuestion()">Próxima Questão</button>
+          </div>
+        </div>
+
+        <div id="quiz-container"></div>
+      </div>
+
+      <div class="section-check-row">
+        <span class="dossier-meta">Fontes integradas: Atividade Avaliativa G2 (Casos 1 e 2), Exames OAB 38º–47º e 30 Exercícios de Revisão (Direito Previdenciário).</span>
+        <button type="button" class="btn btn-secondary" id="btn-done-mod-6" onclick="toggleModuleDone('mod-6')">
+          Marcar Bloco 06 como Dominado
+        </button>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="aside-box" style="margin-top: var(--space-md);">
+      <div class="dossier-meta">
+        Fontes utilizadas na construção desta matriz de estudo: <strong>ATIVIDADE_G_2 (Casos 1 e 2)</strong>, <strong>Exames Anteriores OAB (38º ao 47º Exame de Ordem Unificado)</strong> e <strong>Direito Previdenciário — 30 Exercícios de Revisão com Gabarito Comentado</strong>. Legislação principal: CF/88, EC nº 103/2019, Lei nº 8.213/1991, Lei nº 8.742/1993 (LOAS) e Portaria Interministerial MPS/MF nº 13/2026.
+      </div>
+    </footer>
+
+  </main>
+
+  <button type="button" id="btn-back-to-top" class="back-to-top" aria-label="Voltar ao topo" onclick="scrollToTop()">
+    <i data-lucide="arrow-up" aria-hidden="true" style="width:20px;height:20px;"></i>
+  </button>
+</body>
+</html>

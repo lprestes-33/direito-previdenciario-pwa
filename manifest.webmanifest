@@ -1,0 +1,65 @@
+{
+  "id": "./",
+  "name": "Direito Previdenciário — Matriz de Neuroaprendizagem",
+  "short_name": "Previdenciário",
+  "description": "Sistema de neuroaprendizagem em Direito Previdenciário (RGPS, EC 103/2019, BPC/LOAS, Repetição Espaçada e 50 Questões OAB comentadas) — 100% offline.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#faf9f5",
+  "theme_color": "#1f4e5f",
+  "categories": ["education", "books", "reference"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Simulador OAB (50 questões)",
+      "short_name": "Questões OAB",
+      "description": "Prática progressiva e provas oficiais OAB 38º ao 47º",
+      "url": "./#mod-6",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Repetição Espaçada (SRS)",
+      "short_name": "Flashcards",
+      "description": "18 cartões de alta incidência em Direito Previdenciário",
+      "url": "./#mod-5",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Calculadora BPC / LOAS",
+      "short_name": "Calc. BPC",
+      "description": "Simulador de renda per capita e miserabilidade 2026",
+      "url": "./#mod-4",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
